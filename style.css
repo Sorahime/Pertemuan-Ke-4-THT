@@ -1,0 +1,448 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #2b0000;
+  color: #fcead4;
+  overflow: hidden;
+}
+
+/* === NAVIGATION === */
+.navbar {
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 30px;
+  backdrop-filter: blur(10px);
+  background-color: rgba(255,255, 255, 0.2);
+  padding: 10px 40px;
+  border-radius: 40px;
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+
+.nav-btn {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-btn:hover,
+.nav-btn:focus {
+  color: #b4f181;
+}
+
+/* Page Base */
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.05);
+  transition: all 0.8s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+/* Home */
+#home:target ~ #home,
+body:not(:target) #home {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.page:target {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.content {
+  max-width: 800px;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+  margin-top: 10px;
+}
+
+.name {
+  font-size: 2.5rem;
+  margin-top: 20px;
+  color: #fcd77f;
+}
+
+.intro {
+  font-size: 1rem;
+  margin-top: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-page {
+  height: 100vh;                            
+  width: 100%;
+  background: url('Forest.jpg') no-repeat center center/cover;  
+  display: flex;
+  justify-content: center;                  
+  align-items: center;                      
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background-size : cover;
+  background-position: top center;
+  background-repeat : no-repeat;
+  background-attachment: fixed;
+}
+
+.home-page::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(30, 60, 30, 0.4);  
+  z-index: 1;
+}
+
+.home-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+.home-content h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.home-content p {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #f0f0f0;
+}
+
+
+/* === PROFILE === */
+.profile-page {
+  background-color: #b6eeb4;       
+  height: 93vh;                   
+  display: flex;                  
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;    
+}
+
+.profile-container {
+  background-color: #7dc47f;       
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 70px;
+  max-width: 1000px;
+  min-height: 450px;
+  gap: 60px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  top: 0;
+}
+
+.profile-image img {
+  width: 260px;
+  height: 260px;
+  border-radius: 25px;
+  object-fit: cover;
+  background: linear-gradient(to bottom, #cdefff, #ffffff);
+  padding: 8px;
+}
+
+.profile-text {
+  max-width: 480px;
+}
+
+.profile-text h1 {
+  font-size: 3rem;
+  color: #000;
+  margin-bottom: 20px;
+  font-weight: 800;
+}
+
+.profile-text p {
+  color: #111;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .profile-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+    padding: 40px;
+  }
+
+  .profile-image img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .profile-text h1 {
+    font-size: 2.3rem;
+  }
+
+  .profile-text p {
+    font-size: 1rem;
+  }
+}
+
+
+/* === PENGALAMAN === */
+#pengalaman {
+   background: url('BG1.jpg') center/cover no-repeat; 
+}
+
+.pengalaman {
+    padding: 100px 50px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    justify-content: flex-start;
+    color: #fff;
+    position: relative;
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+
+.exp-title {
+    font-size: 3.0rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 50px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.experience-content{
+    position: absolute;
+    top: 30%;
+    left: 80%;
+    transform: translate(-50%);
+    width: 90%;
+    text-align: center;
+}
+
+.exp-container {
+  display: flex;
+  flex-direction: column;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 50px;
+  max-width: 1000px;
+  margin: 0 auto;
+  gap : 20px;
+}
+
+.exp-box {
+  background-color: rgba(107, 186, 125, 0.9); 
+  border-radius: 30px;
+  padding: 25px 35px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+  
+}
+
+.exp-box:hover {
+  transform: translateY(-5px);
+}
+
+.exp-number {
+  background-color: #a8e6a3;
+  color: white;
+  font-weight: bold;
+  font-size: 1.5rem;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+.exp-box p {
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-style: italic;
+  color: #fff;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .exp-container {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-box {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .exp-title {
+    font-size: 2rem;
+  }
+}
+
+.experience * {
+    margin-top: 0;
+}
+
+
+/* === SKILL === */
+#skill {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: url('BG2.jpeg') center/cover no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: url('greenhouse-bg.jpg') no-repeat center center/cover;
+  color: #000;
+  min-height: 100vh;
+}
+
+#skills {
+  text-align: center;
+  padding: 60px 20px;
+  backdrop-filter: blur(3px);
+}
+
+#skills h1 {
+  font-size: 2.5em;
+  color: #fff;
+  margin-bottom: 50px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.skill-card {
+  background: rgba(200, 255, 200, 0.85);
+  border-radius: 30px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+.skill-card h2 {
+  text-align: center;
+  color: #063f00;
+  margin-bottom: 15px;
+  text-decoration: underline;
+}
+
+.skill-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skill-card li {
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stars {
+  color: gold;
+  font-weight: bold;
+}
+
+@media (max-width: 800px) {
+  .skill-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+}
+
+
+/* ===== Kontakk ===== */
+#contact {
+  background: url('Forest.jpg') center/cover no-repeat; /* bisa ganti sesuai gambar */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+  padding: 100px 20px;
+}
+
+#contact h1 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 30px 50px;
+  border-radius: 20px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+}
+
+
+
